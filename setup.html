@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Set up editing</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232459d1'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Monoton&amp;family=VT323&amp;family=Yellowtail&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/setup.js"></script>
+</head>
+<body class="setup">
+  <header class="site-header">
+    <div class="wrap">
+      <p class="summary"><a href="./" style="color: inherit">← Back to the collection</a></p>
+      <h1>Set up editing</h1>
+      <p class="summary">Do this once. Afterwards you can add, edit and remove discs from any device with a 6-digit PIN.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="existing" class="card" hidden>
+      <h2>Editing is already set up</h2>
+      <p class="note" id="existing-text"></p>
+      <p class="note">Running setup again replaces the token and PIN. This is also how you change your PIN. Afterwards, delete the old token on GitHub: its encrypted copy stays in the repository’s history, so anyone who knew the old PIN could still use it.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Create a GitHub access token</h2>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → New fine-grained personal access token</a>.</li>
+        <li>Name it something like <strong>Media collection</strong> and pick an expiration date. When it expires, come back here and set up a new one.</li>
+        <li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick <strong id="repo-hint">this site’s repository</strong>. Nothing else.</li>
+        <li>Under <strong>Permissions</strong>, give <strong>Contents</strong> <strong>Read and write</strong> access. Leave everything else alone.</li>
+        <li>Click <strong>Generate token</strong> and copy it.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>2. Connect it and choose a PIN</h2>
+      <form id="setup-form" novalidate>
+        <div class="field-row three">
+          <label class="field">GitHub username
+            <input name="owner" autocomplete="off" spellcheck="false" autocapitalize="off">
+          </label>
+          <label class="field">Repository
+            <input name="repo" autocomplete="off" spellcheck="false" autocapitalize="off">
+          </label>
+          <label class="field">Branch
+            <input name="branch" value="main" autocomplete="off" spellcheck="false" autocapitalize="off">
+          </label>
+        </div>
+        <label class="field">Access token
+          <input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+        </label>
+        <div class="field-row">
+          <label class="field">6-digit PIN
+            <input name="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+          </label>
+          <label class="field">PIN again
+            <input name="pin2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password">
+          </label>
+        </div>
+        <p id="setup-error" class="error" role="alert"></p>
+        <p id="setup-success" class="success" role="status"></p>
+        <div class="dialog-actions">
+          <button id="setup-save" type="submit" class="btn primary">Save and connect</button>
+        </div>
+      </form>
+      <p class="note">Your browser encrypts the token with your PIN, then saves the encrypted copy to <code>auth.json</code> in the repository. The token is only ever sent to GitHub.</p>
+    </section>
+
+    <section class="card">
+      <h2>How safe is this?</h2>
+      <p class="note">GitHub Pages publishes everything in the repository, so your list and the encrypted token in <code>auth.json</code> are public. The PIN stops casual visitors from editing, but someone determined could copy <code>auth.json</code> and try all million PINs on their own computer. If they did, the token only lets them change files in this one repository (your list or this site). It can’t reach your other repositories or your account. Every change is a commit, so anything can be rolled back from the repository’s history. If you think the PIN or token has leaked, delete the token on GitHub and run this setup again.</p>
+    </section>
+  </main>
+</body>
+</html>
